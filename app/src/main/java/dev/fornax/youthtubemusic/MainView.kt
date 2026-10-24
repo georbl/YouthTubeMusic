@@ -75,7 +75,6 @@ fun MainView(
                 }
             },
             onBack = {
-                @Suppress("AssignedValueIsNeverRead")
                 showSettings = false
             }
         )
@@ -85,7 +84,6 @@ fun MainView(
             currentSongIndex = viewModel.currentSongIndex,
             onLoadPlaylist = { viewModel.loadPlaylist() },
             onShowSettingsChange = {
-                @Suppress("AssignedValueIsNeverRead")
                 showSettings = it
             },
             player = player,

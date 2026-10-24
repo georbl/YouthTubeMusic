@@ -55,7 +55,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     override fun onCleared() {
-        super.onCleared()
         mediaSession.release()
         player.release()
     }
