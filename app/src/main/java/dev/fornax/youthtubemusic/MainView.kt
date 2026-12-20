@@ -91,7 +91,6 @@ fun MainView(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StartView(
     playlistManager: IPlaylistManager,

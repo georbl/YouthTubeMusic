@@ -38,13 +38,7 @@ fun PlaylistView(
             itemsIndexed(playlistManager.mediaItems) { index, item ->
                 val isSelected = index == currentSongIndex
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = item.mediaMetadata.title?.toString() ?: "Unknown Track",
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
-                        )
-                    },
+                    onClick = { onTrackClick(index) },
                     leadingContent = {
                         Icon(
                             imageVector = Icons.Default.MusicNote,
@@ -53,11 +47,7 @@ fun PlaylistView(
                             modifier = Modifier.size(32.dp)
                         )
                     },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            onTrackClick(index)
-                        },
+                    modifier = Modifier.fillMaxWidth(),
                     colors = if (isSelected) {
                         ListItemDefaults.colors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer.copy(
@@ -67,7 +57,13 @@ fun PlaylistView(
                     } else {
                         ListItemDefaults.colors()
                     }
-                )
+                ) {
+                    Text(
+                        text = item.mediaMetadata.title?.toString() ?: "Unknown Track",
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                    )
+                }
             }
         }
     }

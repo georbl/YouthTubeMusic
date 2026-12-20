@@ -28,7 +28,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.fornax.youthtubemusic.ui.theme.YouthTubeMusicTheme
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsView(
     playlistUrl: String,

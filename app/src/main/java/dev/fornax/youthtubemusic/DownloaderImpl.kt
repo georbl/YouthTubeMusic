@@ -55,7 +55,7 @@ class DownloaderImpl private constructor(builder: OkHttpClient.Builder) : Downlo
             requestBuilder.addHeader("Cookie", cookies)
         }
 
-        headers.forEach { (headerName: String?, headerValueList: MutableList<String?>?) ->
+        headers.forEach { [headerName: String?, headerValueList: MutableList<String?>?] ->
             requestBuilder.removeHeader(headerName!!)
             headerValueList!!.forEach(Consumer { headerValue: String? ->
                 requestBuilder.addHeader(
